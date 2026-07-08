@@ -13,10 +13,12 @@ class DatabaseSeeder extends Seeder
     {
         // Urutan pemanggilan sangat penting!
         // User dan Category harus ada sebelum Card.
-        // Card harus ada sebelum Wishlist.
+        // Card harus ada sebelum Transaction & Wishlist.
         $this->call([
             UserSeeder::class,
             CategorySeeder::class,
+            CardSeeder::class,        // Data dummy katalog kartu (baru)
+            TransactionSeeder::class, // Data dummy penjualan 6 bulan terakhir (baru)
             WishlistSeeder::class,
         ]);
     }

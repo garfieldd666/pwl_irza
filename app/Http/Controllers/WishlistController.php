@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Wishlist;
-use App\Models\PokemonCard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,19 +21,21 @@ class WishlistController extends Controller
     }
 
     /**
-     * Menambahkan kartu ke wishlist
+     * Menambahkan kartu ke wishlist.
+     * Catatan: form di cards/index & cards/show mengirim field "card_id",
+     * jadi validasi & penyimpanan di sini disesuaikan dengan nama itu.
      */
     public function store(Request $request)
     {
         $request->validate([
-            'pokemon_card_id' => 'required|exists:pokemon_cards,id',
+            'card_id' => 'required|exists:pokemon_cards,id',
             'priority' => 'nullable|in:Low,Medium,High',
             'notes' => 'nullable|string'
         ]);
 
         // Cek apakah kartu sudah ada di wishlist user tersebut
         $exists = Wishlist::where('user_id', Auth::id())
-            ->where('pokemon_card_id', $request->pokemon_card_id)
+            ->where('pokemon_card_id', $request->card_id)
             ->exists();
 
         if ($exists) {
@@ -43,7 +44,7 @@ class WishlistController extends Controller
 
         Wishlist::create([
             'user_id' => Auth::id(),
-            'pokemon_card_id' => $request->pokemon_card_id,
+            'pokemon_card_id' => $request->card_id,
             'priority' => $request->priority ?? 'Medium',
             'notes' => $request->notes
         ]);

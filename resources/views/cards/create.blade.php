@@ -1,10 +1,19 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        @if($errors->any())
+        <div class="alert alert-danger border-0 shadow-sm mb-3" style="border-radius: 12px;">
+            <ul class="mb-0 ps-3 small">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
+
+        <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
                 <div class="card-header border-0 py-4" style="background: linear-gradient(45deg, #2d6a4f, #52b788);">
                     <h4 class="text-white text-center mb-0 fw-bold">
                         <i class="bi bi-plus-circle-dotted me-2"></i>TAMBAH KARTU BARU
@@ -20,7 +29,7 @@
                             <label class="form-label fw-bold text-success small text-uppercase">Nama Pokemon</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-success text-success"><i class="bi bi-person-badge"></i></span>
-                                <input type="text" name="name" class="form-control border-success shadow-none" placeholder="Contoh: Pikachu" required>
+                                <input type="text" name="name" class="form-control border-success shadow-none" value="{{ old('name') }}" placeholder="Contoh: Pikachu" required>
                             </div>
                         </div>
 
@@ -30,9 +39,9 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-success text-success"><i class="bi bi-tag"></i></span>
                                 <select name="category_id" class="form-select border-success shadow-none" required>
-                                    <option value="" selected disabled>Pilih Tipe Pokemon</option>
+                                    <option value="" {{ old('category_id') ? '' : 'selected' }} disabled>Pilih Tipe Pokemon</option>
                                     @foreach($categories as $category)
-                                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                                        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -41,11 +50,11 @@
                         <div class="row">
                             <div class="col-md-6 mb-4">
                                 <label class="form-label fw-bold text-success small text-uppercase">PSA Grade (1-10)</label>
-                                <input type="number" name="psa" class="form-control border-success shadow-none" min="1" max="10" placeholder="10" required>
+                                <input type="number" name="psa" class="form-control border-success shadow-none" min="1" max="10" value="{{ old('psa') }}" placeholder="10" required>
                             </div>
                             <div class="col-md-6 mb-4">
                                 <label class="form-label fw-bold text-success small text-uppercase">Harga (IDR)</label>
-                                <input type="number" name="price" class="form-control border-success shadow-none" placeholder="150000" required>
+                                <input type="number" name="price" class="form-control border-success shadow-none" value="{{ old('price') }}" placeholder="150000" required>
                             </div>
                         </div>
 
@@ -56,7 +65,7 @@
                             <!-- Input URL -->
                             <div class="input-group mb-2">
                                 <span class="input-group-text bg-light border-success text-success"><i class="bi bi-link-45deg"></i></span>
-                                <input type="url" name="image_url" class="form-control border-success shadow-none" placeholder="Tempel URL gambar di sini (opsional)">
+                                <input type="url" name="image_url" class="form-control border-success shadow-none" value="{{ old('image_url') }}" placeholder="Tempel URL gambar di sini (opsional)">
                             </div>
 
                             <div class="text-center my-2 text-muted fw-bold small">--- ATAU ---</div>
@@ -82,7 +91,6 @@
                         </div>
                     </form>
                 </div>
-            </div>
         </div>
     </div>
 </div>

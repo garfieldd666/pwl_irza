@@ -1,31 +1,35 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container py-4">
-    <!-- Header Section -->
-    <div class="d-flex justify-content-between align-items-center mb-5">
-        <div>
-            <h2 class="fw-bold text-success m-0">Katalog Kartu Pokemon</h2>
-            <p class="text-muted mb-0">Temukan koleksi kartu impianmu di sini.</p>
-        </div>
-        @auth
-            @if(auth()->user()->role == 'admin')
-            <a href="{{ route('cards.create') }}" class="btn btn-success px-4 py-2 shadow-sm fw-bold" style="border-radius: 12px;">
-                <i class="bi bi-plus-lg me-2"></i>Tambah Kartu
-            </a>
-            @endif
-        @endauth
+<!-- Header Section -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h2 class="fw-bold text-success m-0">Katalog Kartu Pokemon</h2>
+        <p class="text-muted mb-0">Temukan koleksi kartu impianmu di sini.</p>
     </div>
+    @auth
+        @if(auth()->user()->role == 'admin')
+        <a href="{{ route('cards.create') }}" class="btn btn-success px-4 py-2 shadow-sm fw-bold" style="border-radius: 12px;">
+            <i class="bi bi-plus-lg me-2"></i>Tambah Kartu
+        </a>
+        @endif
+    @endauth
+</div>
 
-    @if(session('success'))
-        <div class="alert alert-success border-0 shadow-sm mb-4" style="border-radius: 12px;">
-            <i class="bi bi-check-circle me-2"></i> {{ session('success') }}
-        </div>
-    @endif
+@if(session('success'))
+    <div class="alert alert-success border-0 shadow-sm mb-4" style="border-radius: 12px;">
+        <i class="bi bi-check-circle me-2"></i> {{ session('success') }}
+    </div>
+@endif
+@if(session('error'))
+    <div class="alert alert-danger border-0 shadow-sm mb-4" style="border-radius: 12px;">
+        <i class="bi bi-exclamation-circle me-2"></i> {{ session('error') }}
+    </div>
+@endif
 
-    <!-- Grid Card Section -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        @forelse($cards as $card)
+<!-- Grid Card Section -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @forelse($cards as $card)
             <div class="col">
                 <div class="card h-100 border-0 shadow-sm hover-card" style="border-radius: 20px; transition: transform 0.3s ease;">
                     
@@ -41,7 +45,7 @@
                             <img src="{{ filter_var($img, FILTER_VALIDATE_URL) ? $img : asset('storage/'.$img) }}" 
                                  class="img-fluid rounded-3 shadow-sm" 
                                  style="max-height: 100%; object-fit: contain;"
-                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/150x210?text=PokeCard';">
+                                 onerror="this.onerror=null;this.src='https://placehold.co/150x210?text=PokeCard';">
                         </div>
                     </div>
 
@@ -101,7 +105,6 @@
             </div>
         @endforelse
     </div>
-</div>
 
 <style>
     .hover-card:hover {

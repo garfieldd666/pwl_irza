@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
     <div class="card shadow border-0" style="border-radius: 15px; width: 100%; max-width: 400px;">
         <div class="card-header text-white text-center fw-bold py-3" style="background-color: #F93318; border-radius: 15px 15px 0 0;">
             DAFTAR AKUN

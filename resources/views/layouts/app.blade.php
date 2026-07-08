@@ -90,14 +90,47 @@
             </button>
 
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center mt-3 mt-lg-0">
+                <ul class="navbar-nav ms-auto align-items-lg-center mt-3 mt-lg-0">
                     @auth
-                        <!-- Dashboard Link sebagai pengganti menu yang dihapus -->
-                        <li class="nav-item me-lg-3">
+                        <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('dashboard') ? 'active fw-bold' : '' }}" href="{{ route('dashboard') }}">
                                 <i class="bi bi-grid-fill me-1"></i> Dashboard
                             </a>
                         </li>
+
+                        @if(auth()->user()->role === 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('cards.index') ? 'active fw-bold' : '' }}" href="{{ route('cards.index') }}">
+                                    <i class="bi bi-collection-fill me-1"></i> Katalog
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('cards.create') ? 'active fw-bold' : '' }}" href="{{ route('cards.create') }}">
+                                    <i class="bi bi-plus-circle me-1"></i> Tambah Kartu
+                                </a>
+                            </li>
+                            <li class="nav-item me-lg-3">
+                                <a class="nav-link {{ request()->routeIs('transactions.index') ? 'active fw-bold' : '' }}" href="{{ route('transactions.index') }}">
+                                    <i class="bi bi-receipt me-1"></i> Transaksi
+                                </a>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('cards.index') || request()->routeIs('cards.show') ? 'active fw-bold' : '' }}" href="{{ route('cards.index') }}">
+                                    <i class="bi bi-shop me-1"></i> Katalog
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('wishlist.index') ? 'active fw-bold' : '' }}" href="{{ route('wishlist.index') }}">
+                                    <i class="bi bi-heart me-1"></i> Wishlist
+                                </a>
+                            </li>
+                            <li class="nav-item me-lg-3">
+                                <a class="nav-link {{ request()->routeIs('transactions.index') ? 'active fw-bold' : '' }}" href="{{ route('transactions.index') }}">
+                                    <i class="bi bi-receipt me-1"></i> Riwayat
+                                </a>
+                            </li>
+                        @endif
 
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle bg-white text-success rounded-pill px-4 py-2 shadow-sm fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
@@ -105,7 +138,7 @@
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end p-2">
                                 <li>
-                                    <div class="px-3 py-2 small text-muted text-uppercase fw-bold" style="font-size: 10px;">User Role: {{ auth()->user()->role }}</div>
+                                    <div class="px-3 py-2 small text-muted text-uppercase fw-bold" style="font-size: 10px;">Role: {{ auth()->user()->role }}</div>
                                 </li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
@@ -143,5 +176,6 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>

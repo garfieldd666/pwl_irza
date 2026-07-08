@@ -25,7 +25,11 @@ class CardController extends Controller
                 'total_revenue' => Transaction::where('status', 'success')->sum('amount'),
                 'pending_transactions' => Transaction::with(['user', 'card'])->where('status', 'pending')->latest()->get(),
             ];
-            return view('dashboard.admin', compact('stats'));
+
+            // Chart pendapatan mingguan, ~2 bulan terakhir (transaksi sukses)
+            $chart = ReportController::getWeeklyRevenue(9);
+
+            return view('dashboard.admin', compact('stats', 'chart'));
         }
 
         $stats = [
